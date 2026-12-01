@@ -1,0 +1,45 @@
+@startuml architecture
+skinparam componentStyle rectangle
+
+actor "Member / Librarian / Admin" as U
+
+node "Docker network" {
+  [Frontend\nReact + Vite\n:5173] as FE
+  [API Gateway\nSpring Cloud Gateway\n:8085] as GW
+  [Eureka Server\n:8761] as EU
+
+  package "Business services" {
+    [user-service\n:8081] as US
+    [catalog-service\n:8082] as CS
+    [borrowing-service\n:8083] as BS
+    [fines-service\n:8084] as FS
+  }
+
+  database "PostgreSQL 16\n:5432" {
+    [user_db] as UDB
+    [catalog_db] as CDB
+    [borrowing_db] as BDB
+    [fines_db] as FDB
+  }
+}
+
+U --> FE : browser
+FE --> GW : REST + JWT\n(all calls)
+GW --> US
+GW --> CS
+GW --> BS
+GW --> FS
+US -.-> EU : register
+CS -.-> EU : register
+BS -.-> EU : register
+FS -.-> EU : register
+GW -.-> EU : registry lookup
+US --> UDB
+CS --> CDB
+BS --> BDB
+FS --> FDB
+BS ..> US : Feign /internal/users/{id}
+BS ..> CS : Feign /internal/books/**
+BS ..> FS : Feign /internal/fines/**
+FS ..> BS : Feign /internal/borrowings/**
+@enduml

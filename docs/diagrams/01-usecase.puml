@@ -1,0 +1,52 @@
+@startuml usecase
+left to right direction
+skinparam packageStyle rectangle
+actor "Member" as M
+actor "Librarian" as L
+actor "Admin" as A
+
+rectangle "Library System" {
+  usecase "Register / Login" as UC1
+  usecase "Search books" as UC2
+  usecase "View book details" as UC3
+  usecase "Manage books (add / edit / delete)" as UC4
+  usecase "Borrow a book" as UC5
+  usecase "Return a book" as UC6
+  usecase "Renew a borrowing" as UC7
+  usecase "View my borrowings" as UC8
+  usecase "View my fines" as UC9
+  usecase "Manage fines (mark paid)" as UC10
+  usecase "View overdue / popular books report" as UC11
+  usecase "View dashboard summary" as UC12
+  usecase "Manage users and roles" as UC13
+  usecase "View my profile" as UC14
+}
+
+M --> UC1
+M --> UC2
+M --> UC3
+M --> UC5
+M --> UC7
+M --> UC8
+M --> UC9
+M --> UC14
+
+L --> UC1
+L --> UC2
+L --> UC3
+L --> UC4
+L --> UC5
+L --> UC6
+L --> UC10
+L --> UC11
+L --> UC14
+
+A --> UC1
+A --> UC4
+A --> UC6
+A --> UC10
+A --> UC11
+A --> UC12
+A --> UC13
+A --> UC14
+@enduml

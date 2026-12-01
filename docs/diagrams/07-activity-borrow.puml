@@ -1,0 +1,50 @@
+@startuml activity-borrow
+title Activity diagram: borrowing process
+start
+:Member selects a book;
+:Gateway checks JWT and role;
+if (Token valid and role allowed?) then (no)
+  :401 / 403;
+  stop
+else (yes)
+endif
+:Call user-service (member exists?);
+if (Member exists?) then (no)
+  :404 Member not found;
+  stop
+else (yes)
+endif
+:Call fines-service (unpaid total);
+if (Unpaid fines > 0?) then (yes)
+  :409 Pay the fines first (BR-3);
+  stop
+else (no)
+endif
+:Count active borrowings;
+if (Already 3 active?) then (yes)
+  :409 Limit reached (BR-1);
+  stop
+else (no)
+endif
+:Read book from catalog;
+if (copiesAvailable = 0?) then (yes)
+  :409 No copy available (BR-2);
+  stop
+else (no)
+endif
+if (Same book still borrowed?) then (yes)
+  :409 Duplicate borrowing (BR-5);
+  stop
+else (no)
+endif
+:Save borrowing (dueDate = today + 14);
+:Decrease copiesAvailable (Feign);
+if (Catalog call failed?) then (yes)
+  :Roll back the borrowing row;
+  :503 Service unavailable;
+  stop
+else (no)
+endif
+:201 Borrowing created;
+stop
+@enduml

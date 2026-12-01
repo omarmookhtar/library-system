@@ -1,0 +1,6 @@
+2026-11-30T02:45:41.974+02:00  INFO 2460 --- [borrowing-service] [nio-8083-exec-7] c.l.borrowing.aspects.LoggingAspect      : [BorrowingService] BorrowingService.popularBooks(..) took 51 ms
+2026-11-30T02:45:41.974+02:00  INFO 2460 --- [borrowing-service] [nio-8083-exec-7] AUDIT                                    : user=anonymous role=- action=InternalBorrowingController.popularBooks(..) args=[5]
+2026-11-30T02:45:41.997+02:00  INFO 2460 --- [borrowing-service] [io-8083-exec-10] c.l.borrowing.aspects.LoggingAspect      : [BorrowingService] BorrowingService.overdue() took 4 ms
+2026-11-30T02:45:41.997+02:00  INFO 2460 --- [borrowing-service] [io-8083-exec-10] AUDIT                                    : user=anonymous role=- action=InternalBorrowingController.overdue() args=[]
+2026-11-30T02:45:42.093+02:00  INFO 2460 --- [borrowing-service] [nio-8083-exec-8] c.l.borrowing.aspects.LoggingAspect      : [BorrowingService] BorrowingService.myBorrowings() took 9 ms
+2026-11-30T02:45:42.094+02:00  INFO 2460 --- [borrowing-service] [nio-8083-exec-8] AUDIT                                    : user=3 role=MEMBER action=BorrowingController.my() args=[]

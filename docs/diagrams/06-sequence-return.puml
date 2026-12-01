@@ -1,0 +1,30 @@
+@startuml sequence-return
+title Return a book and create the fine (POST /api/borrowings/{id}/return)
+actor Librarian
+participant "API Gateway" as GW
+participant "borrowing-service" as BS
+participant "catalog-service" as CS
+participant "fines-service" as FS
+database "borrowing_db" as BDB
+database "fines_db" as FDB
+
+Librarian -> GW : POST /api/borrowings/7/return
+GW -> GW : role LIBRARIAN or ADMIN?
+GW -> BS : forward (X-User-Id, X-User-Role)
+BS -> BDB : load borrowing 7
+alt already returned
+  BS --> GW : 409 already returned
+else open
+  BS -> BS : daysLate = max(0, today - dueDate)
+  BS -> BDB : returnDate = today, status = RETURNED
+  BS -> CS : POST /internal/books/{bookId}/increase
+  CS --> BS : 204 (copy is free again)
+  alt daysLate > 0
+    BS -> FS : POST /internal/fines/calculate {borrowingId, memberId, daysLate}
+    FS -> FDB : insert fine (amount = 5 x daysLate, UNPAID)
+    FS --> BS : FineResponse
+  end
+  BS --> GW : 200 BorrowingResponse {daysLate, fineAmount}
+end
+GW --> Librarian : response
+@enduml

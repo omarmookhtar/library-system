@@ -1,0 +1,121 @@
+@startuml class
+hide empty members
+
+package "user-service" {
+  class User {
+    - id : Long
+    - name : String
+    - email : String
+    - password : String
+    - role : Role
+    - createdAt : LocalDateTime
+  }
+  enum Role {
+    ADMIN
+    LIBRARIAN
+    MEMBER
+  }
+  class UserService {
+    +register(req)
+    +login(req)
+    +me()
+    +list()
+    +get(id)
+    +changeRole(id, role)
+    +delete(id)
+  }
+  class UserRepository
+}
+
+package "catalog-service" {
+  class Book {
+    - id : Long
+    - isbn : String
+    - title : String
+    - author : String
+    - category : String
+    - totalCopies : Integer
+    - copiesAvailable : Integer
+    - price : BigDecimal
+  }
+  class BookService {
+    +search(title, author, category)
+    +get(id)
+    +create(req)
+    +update(id, req)
+    +delete(id)
+    +decreaseAvailable(id)
+    +increaseAvailable(id)
+  }
+  class BookRepository
+}
+
+package "borrowing-service" {
+  class Borrowing {
+    - id : Long
+    - memberId : Long
+    - bookId : Long
+    - borrowDate : LocalDate
+    - dueDate : LocalDate
+    - returnDate : LocalDate
+    - status : BorrowingStatus
+    - renewed : boolean
+  }
+  enum BorrowingStatus {
+    ACTIVE
+    OVERDUE
+    RETURNED
+  }
+  class BorrowingService {
+    +borrow(req)
+    +returnBook(id)
+    +renew(id)
+    +myBorrowings()
+    +list(status)
+    +get(id)
+    +overdue()
+    +popularBooks(limit)
+  }
+  class BorrowingRepository
+}
+
+package "fines-service" {
+  class Fine {
+    - id : Long
+    - borrowingId : Long
+    - memberId : Long
+    - daysLate : Integer
+    - amount : BigDecimal
+    - status : FineStatus
+    - paidAt : LocalDateTime
+  }
+  enum FineStatus {
+    UNPAID
+    PAID
+  }
+  class FineService {
+    +calculate(req)
+    +unpaidTotal(memberId)
+    +myFines()
+    +list(status)
+    +pay(id)
+  }
+  class ReportService {
+    +overdue()
+    +popularBooks(limit)
+    +summary()
+  }
+  class FineRepository
+}
+
+UserService --> UserRepository
+BookService --> BookRepository
+BorrowingService --> BorrowingRepository
+FineService --> FineRepository
+ReportService --> FineRepository
+
+BorrowingService ..> User : Feign
+BorrowingService ..> Book : Feign
+BorrowingService ..> Fine : Feign
+ReportService ..> Borrowing : Feign
+@enduml

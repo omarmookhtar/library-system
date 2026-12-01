@@ -1,0 +1,46 @@
+@startuml sequence-borrow
+title Borrow a book (POST /api/borrowings)
+actor Member
+participant "Frontend" as FE
+participant "API Gateway\n(JWT + role check)" as GW
+participant "borrowing-service" as BS
+participant "user-service" as US
+participant "fines-service" as FS
+participant "catalog-service" as CS
+database "borrowing_db" as DB
+
+Member -> FE : click "Borrow"
+FE -> GW : POST /api/borrowings {bookId}\nAuthorization: Bearer <token>
+GW -> GW : verify JWT, check role MEMBER/LIBRARIAN\nset X-User-Id, X-User-Role
+GW -> BS : forward request
+BS -> US : GET /internal/users/{id} (Feign)
+US --> BS : 200 user (404 if not found)
+BS -> FS : GET /internal/fines/member/{id}/unpaid-total
+FS --> BS : unpaidTotal
+alt unpaid total > 0
+  BS --> GW : 409 Member has unpaid fines (BR-3)
+else no unpaid fines
+  BS -> DB : count active borrowings
+  alt 3 active borrowings
+    BS --> GW : 409 limit reached (BR-1)
+  else below the limit
+    BS -> CS : GET /internal/books/{id}
+    CS --> BS : book (copiesAvailable)
+    alt copiesAvailable = 0
+      BS --> GW : 409 no copies available (BR-2)
+    else a copy is free
+      BS -> DB : exists active borrowing for same book?
+      alt already borrowed
+        BS --> GW : 409 already has this book (BR-5)
+      else ok
+        BS -> DB : insert borrowing (borrowDate, dueDate = +14 days)
+        BS -> CS : POST /internal/books/{id}/decrease
+        CS --> BS : 204
+        BS --> GW : 201 BorrowingResponse
+      end
+    end
+  end
+end
+GW --> FE : response
+FE --> Member : show result
+@enduml

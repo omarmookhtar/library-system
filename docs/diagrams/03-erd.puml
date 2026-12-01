@@ -1,0 +1,57 @@
+@startuml erd
+hide circle
+skinparam linetype ortho
+
+entity "users" as users {
+  * id : BIGSERIAL <<PK>>
+  --
+  * name : varchar(100)
+  * email : varchar(150) <<UQ>>
+  * password : varchar(255)
+  * role : varchar(20)
+  * created_at : timestamp
+}
+
+entity "books" as books {
+  * id : BIGSERIAL <<PK>>
+  --
+  * isbn : varchar(20) <<UQ>>
+  * title : varchar(200)
+  * author : varchar(120)
+  category : varchar(60)
+  * total_copies : int
+  * copies_available : int
+  * price : numeric(10,2)
+  * created_at : timestamp
+}
+
+entity "borrowings" as borrowings {
+  * id : BIGSERIAL <<PK>>
+  --
+  * member_id : bigint <<FK users.id>>
+  * book_id : bigint <<FK books.id>>
+  * borrow_date : date
+  * due_date : date
+  return_date : date
+  * status : varchar(20)
+  * renewed : boolean
+  * created_at : timestamp
+}
+
+entity "fines" as fines {
+  * id : BIGSERIAL <<PK>>
+  --
+  * borrowing_id : bigint <<UQ, FK borrowings.id>>
+  * member_id : bigint <<FK users.id>>
+  * days_late : int
+  * amount : numeric(10,2)
+  * status : varchar(20)
+  * created_at : timestamp
+  paid_at : timestamp
+}
+
+users ||--o{ borrowings : "borrows"
+books ||--o{ borrowings : "is borrowed"
+borrowings ||--o| fines : "may create"
+users ||--o{ fines : "owes"
+@enduml
