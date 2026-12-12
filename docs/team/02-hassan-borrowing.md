@@ -4,11 +4,6 @@
 
 أصعب سيرفس في المشروع لأنه بيكلم 3 سيرفسز تانية. ده هو "قلب" النظام وأنت مناسب ليه.
 
-## اللي بتستلمه من عمر
-
-- `service-template/` و `CONTRACT.md` (الـ endpoints والـ rules BR-1..BR-5)
-- شكل الـ DTOs الخاصة بـ User/Book/Fine اللي هتحتاجها في الـ Feign clients
-
 ## اللي هتكتبه
 
 - Entity: `Borrowing` (id, memberId, bookId, borrowDate, dueDate, returnDate, status[ACTIVE/RETURNED/OVERDUE], renewed)
