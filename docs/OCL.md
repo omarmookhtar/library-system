@@ -1,6 +1,6 @@
 # OCL Constraints
 
-Seven constraints on the class diagram, with the place where each one is enforced in the code.
+Nine constraints on the class diagram, with the place where each one is enforced in the code.
 The class names, attribute names and operation names are the same as in `docs/diagrams/04-class.puml`.
 
 ```ocl
