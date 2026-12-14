@@ -1,0 +1,191 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="kST2Mpx0pcAJhEsVNSno">
+    <mxGraphModel dx="2529" dy="1183" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;classDiagram\n  direction TB\n  class BookController {\n    +search(title String, author String, category String) List~BookResponse~\n    +get(id Long) BookResponse\n    +create(request BookRequest) ResponseEntity~BookResponse~\n    +update(id Long, request BookRequest) BookResponse\n    +delete(id Long) ResponseEntity~Void~\n  }\n  class InternalBookController {\n    +get(id Long) BookResponse\n    +decrease(id Long) void\n    +increase(id Long) void\n  }\n  class BookService {\n    +search(title String, author String, category String) List~BookResponse~\n    +get(id Long) BookResponse\n    +create(request BookRequest) BookResponse\n    +update(id Long, request BookRequest) BookResponse\n    +delete(id Long) void\n    +decreaseAvailable(id Long) void\n    +increaseAvailable(id Long) void\n  }\n  class BookRepository {\n    &lt;&lt;interface&gt;&gt;\n    +findByIsbn(isbn String) Optional~Book~\n    +existsByIsbn(isbn String) boolean\n  }\n  class Book {\n    -id Long\n    -isbn String\n    -title String\n    -author String\n    -category String\n    -totalCopies Integer\n    -copiesAvailable Integer\n    -price BigDecimal\n    -createdAt LocalDateTime\n  }\n  BookController --&gt; BookService\n  InternalBookController --&gt; BookService\n  BookService --&gt; BookRepository\n  BookRepository ..&gt; Book\n\nThe OCL constraints and business rules from the notes are omitted from the diagram, since Mermaid class diagrams have no note syntax. They are:\n\n- BookService::create precondition: request.totalCopies &gt;= 1; postcondition: result.copiesAvailable = request.totalCopies\n- Book invariant: copiesAvailable &gt;= 0 and copiesAvailable &lt;= totalCopies\n- Business rules: ISBN must be unique; books with borrowed copies cannot be deleted; price must be non-negative&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="cg-kZlSWnK7puNFNv_pI-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;BookController&lt;/b&gt;" mermaidId="n:BookController" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#FDF4FF;whiteSpace=wrap;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;BookController&lt;/b&gt;" id="cg-kZlSWnK7puNFNv_pI-2">
+          <mxCell parent="cg-kZlSWnK7puNFNv_pI-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#FDF4FF;whiteSpace=wrap;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="198" width="588" x="30" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-3" parent="cg-kZlSWnK7puNFNv_pI-2" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="588" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-4" parent="cg-kZlSWnK7puNFNv_pI-2" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+search(title String, author String, category String) List&lt;BookResponse&gt;" vertex="1">
+          <mxGeometry height="21" width="588" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-5" parent="cg-kZlSWnK7puNFNv_pI-2" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+get(id Long) BookResponse" vertex="1">
+          <mxGeometry height="21" width="588" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-6" parent="cg-kZlSWnK7puNFNv_pI-2" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+create(request BookRequest) ResponseEntity&lt;BookResponse&gt;" vertex="1">
+          <mxGeometry height="21" width="588" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-7" parent="cg-kZlSWnK7puNFNv_pI-2" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+update(id Long, request BookRequest) BookResponse" vertex="1">
+          <mxGeometry height="21" width="588" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-8" parent="cg-kZlSWnK7puNFNv_pI-2" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+delete(id Long) ResponseEntity&lt;Void&gt;" vertex="1">
+          <mxGeometry height="21" width="588" y="165" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;InternalBookController&lt;/b&gt;" mermaidId="n:InternalBookController" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F0FDFA;whiteSpace=wrap;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;InternalBookController&lt;/b&gt;" id="cg-kZlSWnK7puNFNv_pI-9">
+          <mxCell parent="cg-kZlSWnK7puNFNv_pI-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F0FDFA;whiteSpace=wrap;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="156" width="301" x="658" y="72" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-10" parent="cg-kZlSWnK7puNFNv_pI-9" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="301" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-11" parent="cg-kZlSWnK7puNFNv_pI-9" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+get(id Long) BookResponse" vertex="1">
+          <mxGeometry height="21" width="301" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-12" parent="cg-kZlSWnK7puNFNv_pI-9" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+decrease(id Long) void" vertex="1">
+          <mxGeometry height="21" width="301" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-13" parent="cg-kZlSWnK7puNFNv_pI-9" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+increase(id Long) void" vertex="1">
+          <mxGeometry height="21" width="301" y="123" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;BookService&lt;/b&gt;" mermaidId="n:BookService" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#FFF7ED;whiteSpace=wrap;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;BookService&lt;/b&gt;" id="cg-kZlSWnK7puNFNv_pI-14">
+          <mxCell parent="cg-kZlSWnK7puNFNv_pI-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#FFF7ED;whiteSpace=wrap;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="240" width="579" x="277" y="268" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-15" parent="cg-kZlSWnK7puNFNv_pI-14" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="579" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-16" parent="cg-kZlSWnK7puNFNv_pI-14" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+search(title String, author String, category String) List&lt;BookResponse&gt;" vertex="1">
+          <mxGeometry height="21" width="579" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-17" parent="cg-kZlSWnK7puNFNv_pI-14" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+get(id Long) BookResponse" vertex="1">
+          <mxGeometry height="21" width="579" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-18" parent="cg-kZlSWnK7puNFNv_pI-14" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+create(request BookRequest) BookResponse" vertex="1">
+          <mxGeometry height="21" width="579" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-19" parent="cg-kZlSWnK7puNFNv_pI-14" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+update(id Long, request BookRequest) BookResponse" vertex="1">
+          <mxGeometry height="21" width="579" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-20" parent="cg-kZlSWnK7puNFNv_pI-14" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+delete(id Long) void" vertex="1">
+          <mxGeometry height="21" width="579" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-21" parent="cg-kZlSWnK7puNFNv_pI-14" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+decreaseAvailable(id Long) void" vertex="1">
+          <mxGeometry height="21" width="579" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-22" parent="cg-kZlSWnK7puNFNv_pI-14" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+increaseAvailable(id Long) void" vertex="1">
+          <mxGeometry height="21" width="579" y="207" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;BookRepository&lt;/b&gt;" mermaidId="n:BookRepository" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=66;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ECFEFF;whiteSpace=wrap;spacingTop=24;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;BookRepository&lt;/b&gt;" id="cg-kZlSWnK7puNFNv_pI-23">
+          <mxCell parent="cg-kZlSWnK7puNFNv_pI-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=66;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ECFEFF;whiteSpace=wrap;spacingTop=24;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="114" width="363" x="385" y="548" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-24" parent="cg-kZlSWnK7puNFNv_pI-23" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="«interface»" vertex="1">
+          <mxGeometry height="24" width="363" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-25" parent="cg-kZlSWnK7puNFNv_pI-23" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="363" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-26" parent="cg-kZlSWnK7puNFNv_pI-23" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+findByIsbn(isbn String) Optional&lt;Book&gt;" vertex="1">
+          <mxGeometry height="21" width="363" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-27" parent="cg-kZlSWnK7puNFNv_pI-23" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="+existsByIsbn(isbn String) boolean" vertex="1">
+          <mxGeometry height="21" width="363" y="81" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Book&lt;/b&gt;" mermaidId="n:Book" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F0FDF4;whiteSpace=wrap;fillColor=#F0FDF4;strokeColor=#4ADE80;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Book&lt;/b&gt;" id="cg-kZlSWnK7puNFNv_pI-28">
+          <mxCell parent="cg-kZlSWnK7puNFNv_pI-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F0FDF4;whiteSpace=wrap;fillColor=#F0FDF4;strokeColor=#4ADE80;fontColor=#28253D;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="282" width="222" x="456" y="744" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-29" parent="cg-kZlSWnK7puNFNv_pI-28" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="-id Long" vertex="1">
+          <mxGeometry height="21" width="222" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-30" parent="cg-kZlSWnK7puNFNv_pI-28" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="-isbn String" vertex="1">
+          <mxGeometry height="21" width="222" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-31" parent="cg-kZlSWnK7puNFNv_pI-28" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="-title String" vertex="1">
+          <mxGeometry height="21" width="222" y="99" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-32" parent="cg-kZlSWnK7puNFNv_pI-28" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="-author String" vertex="1">
+          <mxGeometry height="21" width="222" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-33" parent="cg-kZlSWnK7puNFNv_pI-28" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="-category String" vertex="1">
+          <mxGeometry height="21" width="222" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-34" parent="cg-kZlSWnK7puNFNv_pI-28" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="-totalCopies Integer" vertex="1">
+          <mxGeometry height="21" width="222" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-35" parent="cg-kZlSWnK7puNFNv_pI-28" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="-copiesAvailable Integer" vertex="1">
+          <mxGeometry height="21" width="222" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-36" parent="cg-kZlSWnK7puNFNv_pI-28" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="-price BigDecimal" vertex="1">
+          <mxGeometry height="21" width="222" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-37" parent="cg-kZlSWnK7puNFNv_pI-28" style="text;fontSize=14;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="-createdAt LocalDateTime" vertex="1">
+          <mxGeometry height="21" width="222" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-38" parent="cg-kZlSWnK7puNFNv_pI-28" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="222" y="246" as="geometry" />
+        </mxCell>
+        <UserObject label="" mermaidId="e:BookController-&gt;BookService#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.34;entryY=0;strokeWidth=2;" mermaidBaseValue="" id="cg-kZlSWnK7puNFNv_pI-48">
+          <mxCell edge="1" parent="cg-kZlSWnK7puNFNv_pI-1" source="cg-kZlSWnK7puNFNv_pI-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.34;entryY=0;strokeWidth=2;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cg-kZlSWnK7puNFNv_pI-14">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="324" y="248" />
+                <mxPoint x="473" y="248" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:InternalBookController-&gt;BookService#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.66;entryY=0;strokeWidth=2;" mermaidBaseValue="" id="cg-kZlSWnK7puNFNv_pI-49">
+          <mxCell edge="1" parent="cg-kZlSWnK7puNFNv_pI-1" source="cg-kZlSWnK7puNFNv_pI-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.66;entryY=0;strokeWidth=2;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cg-kZlSWnK7puNFNv_pI-14">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="809" y="248" />
+                <mxPoint x="659" y="248" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:BookService-&gt;BookRepository#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;" mermaidBaseValue="" id="cg-kZlSWnK7puNFNv_pI-50">
+          <mxCell edge="1" parent="cg-kZlSWnK7puNFNv_pI-1" source="cg-kZlSWnK7puNFNv_pI-14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cg-kZlSWnK7puNFNv_pI-23">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:BookRepository-&gt;Book#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="" id="cg-kZlSWnK7puNFNv_pI-51">
+          <mxCell edge="1" parent="cg-kZlSWnK7puNFNv_pI-1" source="cg-kZlSWnK7puNFNv_pI-23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;dashPattern=2 2;fixDash=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cg-kZlSWnK7puNFNv_pI-28">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-52" parent="cg-kZlSWnK7puNFNv_pI-1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;context BookService::create(request : BookRequest)&lt;/p&gt;&lt;p&gt;pre positiveCopies:&lt;br&gt;request.totalCopies &amp;gt;= 1&lt;/p&gt;&lt;p&gt;post copiesAvailableSet:&lt;br&gt;result.copiesAvailable = request.totalCopies&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="310" x="-120" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-56" edge="1" parent="cg-kZlSWnK7puNFNv_pI-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;strokeWidth=2;dashPattern=2 2;fixDash=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.008;entryY=-0.057;entryDx=0;entryDy=0;entryPerimeter=0;" target="cg-kZlSWnK7puNFNv_pI-18" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="190" y="400" as="sourcePoint" />
+            <mxPoint x="240" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-53" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;strokeWidth=2;dashPattern=2 2;fixDash=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="480" y="570" as="sourcePoint" />
+            <mxPoint x="530" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cg-kZlSWnK7puNFNv_pI-55" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;strokeWidth=2;dashPattern=2 2;fixDash=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="480" y="570" as="sourcePoint" />
+            <mxPoint x="530" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
